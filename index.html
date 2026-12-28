@@ -159,8 +159,9 @@ let th=localStorage.getItem("lifeEditTheme");if(th&&themes[th])setTheme(th);rend
      else showGate();
    });
    client.auth.getSession().then(({data,error})=>{if(error)say(authMessage,error.message);if(data?.session)hideGate();else showGate()});
-   // Invite and recovery links are handled by Supabase's URL session detection.
-   if(location.hash.includes('type=invite')||location.hash.includes('type=recovery')){
+   const urlParams = new URLSearchParams(window.location.search);
+const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+if(urlParams.has('code') || ['invite','recovery'].includes(urlParams.get('type')) || ['invite','recovery'].includes(hashParams.get('type'))){
      document.getElementById('authHeading').textContent='Welcome to The Life Edit';
      document.getElementById('authSubheading').textContent='Create your password to activate your invited account.';
      document.getElementById('passwordForm').classList.remove('auth-hidden');
